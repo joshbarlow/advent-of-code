@@ -223,5 +223,5 @@ __marimo__/
 .streamlit/secrets.toml
 
 # hide advent of code input
-*input.txt*
+*/input.txt*
 .DS_Store
