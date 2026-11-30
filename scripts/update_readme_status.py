@@ -32,7 +32,7 @@ def build_progress_block(pytest_log: str, repo_root: Path) -> str:
 
     for day_num in range(1, 26):
         day_dir = f"day{day_num:02d}"
-        test_file = year_dir / day_dir / "test_solutions.py"
+        test_file = year_dir / day_dir / f"test_{day_dir}.py"
 
         if day_dir in failed_days:
             icons.append(ICON_FAIL)
