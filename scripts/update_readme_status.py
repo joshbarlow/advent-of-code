@@ -9,15 +9,12 @@ ICON_DONE = "🟢"
 ICON_FAIL = "🔴"
 ICON_TODO = "⚪"
 
-
 def build_progress_block(pytest_log: str, repo_root: Path) -> str:
     failed_days: set[str] = set()
     passed_days: set[str] = set()
     year_dir = repo_root / "2026"
 
     for line in pytest_log.splitlines():
-        # Matches paths like: FAILED day01/test_solutions.py::test_part_one
-        # or: FAILED 2026/day01/test_solutions.py::test_part_one
         m_fail = re.match(r"^(?:2026/)?(day\d+)/\S+\s+FAILED\b", line)
         if m_fail:
             failed_days.add(m_fail.group(1))
