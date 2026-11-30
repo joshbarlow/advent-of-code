@@ -67,6 +67,10 @@ def main() -> None:
     block_body = build_progress_block(pytest_log, repo_root)
     new_block = f"{START_MARKER}\n{block_body}\n{END_MARKER}"
 
+    print("=== PYTEST OUTPUT START ===")
+    print(pytest_log)
+    print("=== PYTEST OUTPUT END ===")
+
     readme_text = readme_path.read_text(encoding="utf-8")
     pattern = re.compile(
         rf"{re.escape(START_MARKER)}.*?{re.escape(END_MARKER)}",
