@@ -18,11 +18,11 @@ def build_progress_block(pytest_log: str, repo_root: Path) -> str:
     for line in pytest_log.splitlines():
         # Matches paths like: FAILED day01/test_solutions.py::test_part_one
         # or: FAILED 2026/day01/test_solutions.py::test_part_one
-        m_fail = re.match(r"^FAILED\s+(?:2026/)?(day\d+)/", line)
+        m_fail = re.match(r"^(?:2026/)?(day\d+)/\S+\s+FAILED\b", line)
         if m_fail:
             failed_days.add(m_fail.group(1))
 
-        m_pass = re.match(r"^PASSED\s+(?:2026/)?(day\d+)/", line)
+        m_pass = re.match(r"^(?:2026/)?(day\d+)/\S+\s+PASSED\b", line)
         if m_pass:
             passed_days.add(m_pass.group(1))
 

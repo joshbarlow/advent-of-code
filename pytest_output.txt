@@ -2,11 +2,37 @@
 platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
 cachedir: .pytest_cache
 rootdir: /Users/joshb/Documents/GitHub/advent-of-code/2026
-collecting ... collected 4 items
+collecting ... collected 6 items
 
-00_template/test_solution.py::test_part1 PASSED                          [ 25%]
-00_template/test_solution.py::test_part2 PASSED                          [ 50%]
-day01/test_day01.py::test_part1 PASSED                                   [ 75%]
-day01/test_day01.py::test_part2 PASSED                                   [100%]
+00_template/test_solution.py::test_part1 PASSED                          [ 16%]
+00_template/test_solution.py::test_part2 PASSED                          [ 33%]
+day01/test_day01.py::test_part1 PASSED                                   [ 50%]
+day01/test_day01.py::test_part2 PASSED                                   [ 66%]
+day03/test_day02.py::test_part1 FAILED                                   [ 83%]
+day03/test_day02.py::test_part2 FAILED                                   [100%]
 
-============================== 4 passed in 0.01s ===============================
+=================================== FAILURES ===================================
+__________________________________ test_part1 __________________________________
+day03/test_day02.py:20: in test_part1
+    assert part1.calculateSolution(importData()) == part1_solution
+E   AssertionError: assert 'abc' == 'abcd'
+E     
+E     - abcd
+E     ?    -
+E     + abc
+----------------------------- Captured stdout call -----------------------------
+abc
+__________________________________ test_part2 __________________________________
+day03/test_day02.py:23: in test_part2
+    assert part2.calculateSolution(importData()) == part2_solution
+E   AssertionError: assert 'abc' == 'abcd'
+E     
+E     - abcd
+E     ?    -
+E     + abc
+----------------------------- Captured stdout call -----------------------------
+abc
+=========================== short test summary info ============================
+FAILED day03/test_day02.py::test_part1 - AssertionError: assert 'abc' == 'abcd'
+FAILED day03/test_day02.py::test_part2 - AssertionError: assert 'abc' == 'abcd'
+========================= 2 failed, 4 passed in 0.03s ==========================
