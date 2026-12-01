@@ -1,4 +1,5 @@
-import part1, part2
+from . import part1
+from . import part2
 from pathlib import Path
 
 INPUT_PATH = Path(__file__).resolve().parent / "test_input.txt"
