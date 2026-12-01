@@ -27,7 +27,7 @@ def build_progress_block(pytest_log: str, repo_root: Path) -> str:
     done_count = 0
     fail_count = 0
 
-    for day_num in range(1, 26):
+    for day_num in range(1, 13):
         day_dir = f"day{day_num:02d}"
         test_file = year_dir / day_dir / f"test_{day_dir}.py"
 
@@ -43,9 +43,9 @@ def build_progress_block(pytest_log: str, repo_root: Path) -> str:
     line_of_stars = " ".join(icons)
     summary = (
         f"**2026:** {line_of_stars}  \n"
-        f"{ICON_DONE} Done: {done_count}/25 · "
+        f"{ICON_DONE} Done: {done_count}/12 · "
         f"{ICON_FAIL} Failing: {fail_count} · "
-        f"{ICON_TODO} Not started: {25 - done_count - fail_count}"
+        f"{ICON_TODO} Not started: {12 - done_count - fail_count}"
     )
     return summary
 
