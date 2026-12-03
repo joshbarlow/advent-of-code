@@ -5,8 +5,8 @@ from pathlib import Path
 INPUT_PATH = Path(__file__).resolve().parent / "test_input.txt"
 
 ##########
-part1_solution = 5
-part2_solution = 103
+part1_solution = 1
+part2_solution = 5
 ##########
 
 def importData():

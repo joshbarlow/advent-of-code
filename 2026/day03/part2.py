@@ -11,61 +11,48 @@ def importData():
 
 def calculateSolution(inputDataArray):
 
-    strengthOrder = 'rvbgyo'
+    #print('=================================================')
+    gridDict = {}
+    x_length = len(inputDataArray[0])
+    y_length = len(inputDataArray)
+    squareCount = 0
 
-    countsDict = {'r': 0,
-                   'o': 0,
-                   'y': 0,
-                   'g': 0,
-                   'b': 0,
-                   'v': 0}
-    
-    newInstructions = ''
+    for y in range(y_length):
+        y_position = y
+        for x in range(x_length):
+            #print(inputDataArray[y][x])
+            gridDict[(x,y)] = inputDataArray[y][x]
 
-    for character in inputDataArray[0]:
-        countsDict[character] += 1
+    #print(f'xlen, ylen = {x_length}, {y_length}')
+    #print(f'4,1 == {gridDict[(4,1)]}')
 
-    #print(countsDict)
+    # iterate through the rows/columns and check squares..
+    for y in range(y_length):
+        y_position = y
+        for x in range(x_length):
+            x_position = x
+            #print(f'xposition: {x}')
+            if (gridDict.get((x,y), '.') == '#'):
+                #print(gridDict.get((x,y), '.'))
 
-    for character in strengthOrder:
-        newInstructions = newInstructions + (character * countsDict[character])
+                #print(f'checking x range: {list(range(x+1, x_length+1))}')
+                #print(f'checking y range: {list(range(y, y_length+1))}')
+                for xpos in range(x+1, x_length+1):
+                    for ypos in range(y, y_length):
+                        distx = xpos - x
+                        disty = ypos - y
+                        #print(f'checking {xpos},{ypos}..')
+                        if (gridDict.get((xpos,ypos), '.') == '#'):
+                            xposnew = xpos - disty
+                            yposnew = ypos + distx
+                            if (gridDict.get((xposnew,yposnew), '.') == '#'):
+                                xposnew = xposnew - distx
+                                yposnew = yposnew - disty
+                                if (gridDict.get((xposnew,yposnew), '.') == '#'):
+                                    squareCount += 1
+                                    #print('Match!')
 
-    #print(f'New instructions: {newInstructions}')
-
-    currentPosition = 'r'
-    distanceTotal = 0
-    
-    posDict = {'r': 0,
-               'o': 1,
-               'y': 2,
-               'g': 3,
-               'b': 4,
-               'v': 5}
-
-    for character in newInstructions:
-        #print(f'current position: {currentPosition}, next position: {character}')
-
-        if posDict[currentPosition] < posDict[character]:
-            #print('target is in current cycle')
-            distance = posDict[character] - posDict[currentPosition]
-            #print(f'distance: {distance}')
-            distanceTotal += distance
-
-        elif posDict[currentPosition] > posDict[character]:
-            #print('target is in next cycle')
-            distance = (posDict[character] + 6) - posDict[currentPosition]
-            #print(f'distance: {distance}')
-            distanceTotal += distance
-
-        elif currentPosition == character:
-            #print('target the same')
-            distance = 6
-            #print(f'distance: {distance}')
-            distanceTotal += distance
-
-        currentPosition = character
-
-    return distanceTotal
+    return squareCount
 
 if __name__ == '__main__':
     print(calculateSolution(importData()))
