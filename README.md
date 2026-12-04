@@ -2,8 +2,8 @@
 Current progress
 
 <!-- AOC-STATUS:START -->
-**2026:** 🟢 🟢 🟢 ⚪ ⚪ ⚪ ⚪ ⚪ ⚪ ⚪ ⚪ ⚪  
-🟢 Done: 3/12 · 🔴 Failing: 0 · ⚪ Not started: 9
+**2026:** 🟢 🟢 🟢 🟢 ⚪ ⚪ ⚪ ⚪ ⚪ ⚪ ⚪ ⚪  
+🟢 Done: 4/12 · 🔴 Failing: 0 · ⚪ Not started: 8
 <!-- AOC-STATUS:END -->
 
 Previous Years:
