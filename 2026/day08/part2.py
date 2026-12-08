@@ -12,7 +12,7 @@ def importData():
 def calculateSolution(inputDataArray):
 
     seed = inputDataArray[0][6:]
-    passStart = int(inputDataArray[1][16:]) + 100000000000000
+    passStart = int(inputDataArray[1][16:]) 
     passLength = int(inputDataArray[2][17:])
 
     stringTargetLength = passStart + (passLength - 1)
