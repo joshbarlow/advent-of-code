@@ -13,36 +13,24 @@ def importData():
 
 def calculateSolution(inputDataArray):
 
-    instructionsLists = []
-    testList = [0,1,2,3,4,5,6]
+    ordered_matches = calculateInstructionCombinations(inputDataArray[0])
+    total = 0
+    values = []
 
-    # one instruction
-    for x in len(testList):
-        testList.append(testList[x])
-    
-    # two instructions
-    for x in len(testList):
-        firstInstruction = testList[x]
-            
-        
-
-    # three instructions
-    for x in len(testList):
-        testList.append(testList[x])
-
-    total = 0 
-
-    for line in inputDataArray:
-        ordered_matches = re.findall(r"\[([^\]]+)\]", line)
+    for line in ordered_matches:
+        ordered_matches = line
 
         value = 0
+        
 
         for instruction in ordered_matches:
             value = computeInstruction(value, instruction)
 
-        print(ordered_matches)
-        print(value)
-        total += value
+        #print(ordered_matches)
+        values.append(value)
+
+    total = sum(list(set(values)))
+    #print(list(set(values)))
 
     return total
 
@@ -57,32 +45,64 @@ def computeInstruction(input, instruction):
             output = 0
         else:
             output = int(str(input)[:-1])
-        print('delete')
+        #print('delete')
         
     elif (instruction == 'oct'):
         output = int(str(oct(input))[2:])
-        print('oct')
+        #print('oct')
     elif (instruction[:1] == '*'):
-            #multiply
-            multiplyValue = int(instruction[1:])
-            output = input * multiplyValue
-            print('multiply')
+        #multiply
+        multiplyValue = int(instruction[1:])
+        output = input * multiplyValue
+        #print('multiply')
     elif (instruction[:1] == '/'):
-            divideValue = float(instruction[1:])
-            output = math.floor((1.0 * input) / divideValue)
-            print('divide')
+        divideValue = float(instruction[1:])
+        output = math.floor((1.0 * input) / divideValue)
+        #print('divide')
     elif ('->' in instruction):
-            splitinstruction = instruction.split('->')
-            output = int(str(input).replace(splitinstruction[0], splitinstruction[1]))
-            print('split')
+        splitinstruction = instruction.split('->')
+        output = int(str(input).replace(splitinstruction[0], splitinstruction[1]))
+        #print('swap')
     else:
         if (input == 0):
             output = int(instruction)
         else:
             output = int( str(input) + str(instruction))
-        print( 'append number')
+        #print( 'append number')
 
     return output
+
+def calculateInstructionCombinations(instructionLine):
+    
+    instructionsLists = []
+    testList = ordered_matches = re.findall(r"\[([^\]]+)\]", instructionLine)
+
+    # one instruction
+    for x in range(len(testList)):
+        instructionsLists.append([testList[x]])
+    
+    # two instructions
+    for x in range(len(testList)):
+        firstInstruction = testList[x]
+        new_list = testList.copy()
+        #new_list.pop(x)
+        for y in range(len(new_list)):
+            instructionsLists.append([firstInstruction, new_list[y]])
+        
+
+    # three instructions
+    for x in range(len(testList)):
+        firstInstruction = testList[x]
+        new_list = testList.copy()
+        #new_list.pop(x)
+        for y in range(len(new_list)):
+            secondInstruction = new_list[y]
+            new_new_list = new_list.copy()
+            #new_new_list.pop(y)
+            for z in range(len(new_new_list)):
+                instructionsLists.append([firstInstruction, secondInstruction, new_new_list[z]])
+ 
+    return instructionsLists
 
 if __name__ == '__main__':
     print(calculateSolution(importData()))
